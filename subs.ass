@@ -1,0 +1,22 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 960
+PlayResY: 540
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV
+Style: S,Adwaita Sans,25,&H00FFFFFF,&H00201008,&H80000000,1,1,2,1,2,60,60,24
+Style: T,Adwaita Sans,66,&H0090D8FF,&H00201008,&H80000000,1,1,2,2,8,40,40,48
+[Events]
+Format: Layer, Start, End, Style, Text
+Dialogue: 0,0:00:02.60,0:00:06.40,S,{\fad(150,150)}Malam itu, seluruh kampung tiba-tiba gelap gulita.
+Dialogue: 0,0:00:06.90,0:00:10.50,S,{\fad(150,150)}Hamzah anak paling kuat di kampung.
+Dialogue: 0,0:00:11.00,0:00:14.60,S,{\fad(150,150)}Tapi ia punya satu rahasia: ia takut gelap.
+Dialogue: 0,0:00:14.60,0:00:18.90,S,{\fad(150,150)}Lalu ia teringat Nenek, yang sendirian di ujung jalan.
+Dialogue: 0,0:00:20.10,0:00:23.60,S,{\fad(150,150)}Ia melangkah pelan. Bayangan besar itu…
+Dialogue: 0,0:00:25.10,0:00:28.60,S,{\fad(150,150)}…ternyata cuma kucing dan pohon pisang!
+Dialogue: 0,0:00:30.50,0:00:33.50,S,{\fad(150,150)}Satu per satu, tetangga ikut menyalakan lampu.
+Dialogue: 0,0:00:33.50,0:00:37.00,S,{\fad(150,150)}Jalan yang gelap pun menjadi terang.
+Dialogue: 0,0:00:39.40,0:00:42.05,S,{\fad(150,150)}“Kamu tidak takut, Hamzah?” tanya Nenek.
+Dialogue: 0,0:00:42.10,0:00:45.60,S,{\fad(150,150)}“Takut, Nek. Tapi aku tetap datang.”
+Dialogue: 0,0:00:48.50,0:00:53.60,S,{\fad(150,150)}Ternyata, yang paling kuat dari Hamzah\Nbukan ototnya, melainkan hatinya.
+Dialogue: 0,0:00:52.60,0:00:56.00,T,{\fad(600,0)}Lentera Hamzah

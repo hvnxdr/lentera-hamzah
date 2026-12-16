@@ -1,0 +1,23 @@
+# Rendered frames, stills, and scratch outputs
+frames_final/
+stills/
+v1/
+*.blend
+*.err
+out.json
+render.json
+render_final.json
+sheet.json
+sheet*.cells.json
+sheet*.png
+check.png
+h_*.png
+look_v1.png
+models_faces.png
+models_sleeves.png
+scenes_check.png
+lentera-hamzah_preview_*.mp4
+
+# Local TTS virtualenv / unused free voice artifacts
+audio/free/
+audio/mix_free.wav
