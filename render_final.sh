@@ -1,7 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
-cd /home/hvnxdr/.t3/scratch/2026-12-15-can-we-use-baku-to-6d0502f8/lentera-hamzah
-PY="$PWD/audio/free/.venv/bin/python"
+cd "$(dirname "${BASH_SOURCE[0]}")"
+
+if [ ! -f film.blend ]; then
+  echo "[$(date +%H:%M:%S)] film.blend not found; building via go.sh..."
+  bash go.sh
+fi
 
 rm -rf frames_final
 mkdir -p frames_final
@@ -16,8 +20,17 @@ ba --session lentera-final render.sequence \
   > render_final.json
 
 echo "[$(date +%H:%M:%S)] Scanning rendered frames for green-speck artifacts..."
-$PY - <<'PYEOF'
-import glob, os, re, subprocess, numpy as np
+python3 - <<'PYEOF'
+import glob, os, re, subprocess
+
+try:
+    import numpy as np
+    def count_specks(raw):
+        a = np.frombuffer(raw, np.uint8).reshape(540, 960, 3).astype(np.int16)
+        return int(((a[..., 1] > a[..., 0] + 50) & (a[..., 1] > a[..., 2] + 60)).sum())
+except ImportError:
+    def count_specks(raw):
+        return sum(1 for r, g, b in zip(raw[0::3], raw[1::3], raw[2::3]) if g > r + 50 and g > b + 60)
 
 files = sorted(glob.glob("frames_final/*.png"))
 print(f"Total PNGs: {len(files)}")
@@ -26,9 +39,7 @@ for p in files:
     raw = subprocess.check_output(
         ["ffmpeg", "-v", "error", "-i", p, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"]
     )
-    a = np.frombuffer(raw, np.uint8).reshape(540, 960, 3).astype(np.int16)
-    m = (a[..., 1] > a[..., 0] + 50) & (a[..., 1] > a[..., 2] + 60)
-    cnt = int(m.sum())
+    cnt = count_specks(raw)
     if cnt >= 4:
         bad.append((p, cnt))
 
@@ -52,8 +63,7 @@ for p, cnt in bad:
         raw = subprocess.check_output(
             ["ffmpeg", "-v", "error", "-i", p, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"]
         )
-        a = np.frombuffer(raw, np.uint8).reshape(540, 960, 3).astype(np.int16)
-        new_cnt = int(((a[..., 1] > a[..., 0] + 50) & (a[..., 1] > a[..., 2] + 60)).sum())
+        new_cnt = count_specks(raw)
         print(f"  Re-rendered frame {fnum} (try {attempt}): {cnt} -> {new_cnt}")
         if new_cnt < 4:
             break
